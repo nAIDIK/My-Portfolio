@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaidik Chandravanshi | AI Engineer & Full-Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Vaidik Chandravanshi - AI Engineer, Full-Stack Developer & B.E. Computer Science student specializing in AI, Machine Learning, IoT, and MERN Backend development.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Animated Background Ornaments -->
+  <div class="bg-ornament">
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-brand">
+        <div class="brand-initial">V</div>
+        <span class="brand-name">VAIDIK<span class="gold-gradient-text">.DEV</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#certificates" class="nav-link">Certificates</a></li>
+          <li><a href="#competitions" class="nav-link">Hackathons</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="btn-primary" id="open-resume-btn">
+          <i class="fa-solid fa-file-pdf"></i> Original Resume
+        </button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <i class="fa-solid fa-graduation-cap"></i> B.E. Computer Science & Engineering | CGPA 9.2
+            </div>
+            <h1 class="hero-title">
+              Crafting <span class="gold-gradient-text">Intelligent AI</span> & Scalable Backend Systems
+            </h1>
+            <h2 class="hero-subtitle">Vaidik Chandravanshi</h2>
+            <p class="hero-description">
+              Computer Science Engineer, AI/ML Researcher, and Full-Stack Developer specializing in Autonomous IoT Systems, Recommendation Engines, NLP Models, and high-performance RESTful Microservices.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#projects" class="btn-primary">
+                <i class="fa-solid fa-rocket"></i> Explore Projects
+              </a>
+              <button class="btn-outline" id="hero-resume-btn">
+                <i class="fa-solid fa-file-arrow-down"></i> View Original Resume
+              </button>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-number" data-target="9.2">9.2</span>
+                <span class="stat-label">Academic CGPA</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-target="3">3+</span>
+                <span class="stat-label">Major AI Projects</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-target="2">2</span>
+                <span class="stat-label">Industry Internships</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" data-target="5">5+</span>
+                <span class="stat-label">Certifications</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="profile-frame">
+              <div class="profile-inner">
+                <div class="profile-photo-wrapper">
+                  <img src="assets/profile_vaidik.jpg" alt="Vaidik Chandravanshi" class="profile-user-img">
+                  <div class="photo-glow-ring"></div>
+                </div>
+                <h3 class="profile-card-name">Vaidik Chandravanshi</h3>
+                <p class="profile-card-role">AI Engineer & Full-Stack Dev</p>
+                <div class="profile-socials">
+                  <a href="https://github.com" target="_blank" class="social-icon" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                  <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                  <a href="mailto:126126126.vaidik@gmail.com" class="social-icon" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                  <a href="tel:+916266270796" class="social-icon" title="Phone"><i class="fa-solid fa-phone"></i></a>
+                </div>
+              </div>
+
+              <!-- Floating Badges -->
+              <div class="floating-badge badge-top-left">
+                <i class="fa-solid fa-brain" style="color: var(--accent-gold);"></i>
+                <span>AI / ML & NLP</span>
+              </div>
+              <div class="floating-badge badge-bottom-right">
+                <i class="fa-solid fa-server" style="color: var(--accent-emerald);"></i>
+                <span>Node.js / Express / Mongo</span>
+              </div>
+              <div class="floating-badge badge-top-right">
+                <i class="fa-solid fa-graduation-cap" style="color: var(--accent-cyan);"></i>
+                <span>CGPA 9.2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee Technology Stack Banner -->
+      <div class="tech-marquee">
+        <div class="marquee-content">
+          <div class="marquee-item"><i class="fa-brands fa-python"></i> Python</div>
+          <div class="marquee-item"><i class="fa-brands fa-js"></i> JavaScript (ES6+)</div>
+          <div class="marquee-item"><i class="fa-brands fa-node"></i> Node.js & Express</div>
+          <div class="marquee-item"><i class="fa-solid fa-database"></i> MongoDB</div>
+          <div class="marquee-item"><i class="fa-brands fa-react"></i> React.js</div>
+          <div class="marquee-item"><i class="fa-solid fa-robot"></i> TensorFlow & NLP</div>
+          <div class="marquee-item"><i class="fa-brands fa-docker"></i> Docker</div>
+          <div class="marquee-item"><i class="fa-brands fa-aws"></i> AWS Cloud</div>
+          <div class="marquee-item"><i class="fa-solid fa-microchip"></i> ESP32 IoT</div>
+          <div class="marquee-item"><i class="fa-brands fa-python"></i> Python</div>
+          <div class="marquee-item"><i class="fa-brands fa-js"></i> JavaScript (ES6+)</div>
+          <div class="marquee-item"><i class="fa-brands fa-node"></i> Node.js & Express</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <h2>About <span class="gold-gradient-text">Me</span></h2>
+        <p class="section-subtitle">Innovator • Developer • Problem Solver</p>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3 class="about-title"><i class="fa-solid fa-user-astronaut"></i> Personal Profile</h3>
+            <p class="about-text">
+              I am a Computer Science & Engineering undergraduate at Sri Sathya Sai University of Technology & Medical Sciences (SSSUTMS), maintaining a 9.2 CGPA. I specialize in bridging artificial intelligence with robust backend architectures and IoT integration.
+            </p>
+            <p class="about-text">
+              My practical experience spans building AI-powered autonomous smart agriculture systems, e-commerce recommendation engines with machine learning, and secure production-grade RESTful APIs with JWT authentication.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3 class="about-title"><i class="fa-solid fa-compass"></i> Key Particulars</h3>
+            <div class="about-info-list">
+              <div class="info-item">
+                <span class="info-label">Degree</span>
+                <span class="info-value">B.E. Computer Science</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Institution</span>
+                <span class="info-value">SSSUTMS, Bhopal</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Batch</span>
+                <span class="info-value">2023 – 2027</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">CGPA</span>
+                <span class="info-value gold-gradient-text">9.2 / 10.0</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Email</span>
+                <span class="info-value">126126126.vaidik@gmail.com</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Phone</span>
+                <span class="info-value">+91-6266270796</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+      <div class="container">
+        <h2>Technical <span class="gold-gradient-text">Skills</span></h2>
+        <p class="section-subtitle">Comprehensive Technical Stack & Toolkit</p>
+
+        <div class="skills-controls">
+          <div class="skills-tabs" id="skill-category-tabs">
+            <button class="skill-tab active" data-category="all">All Skills</button>
+            <button class="skill-tab" data-category="ai">Data Science & AI</button>
+            <button class="skill-tab" data-category="backend">MERN & Backend</button>
+            <button class="skill-tab" data-category="tools">Tools & Cloud</button>
+          </div>
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="skill-search" placeholder="Search skill (e.g. Python, Docker, React)...">
+          </div>
+        </div>
+
+        <div class="skills-matrix" id="skills-matrix-container">
+          <!-- Skill Groups Rendered via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+      <div class="container">
+        <h2>Work <span class="gold-gradient-text">Experience</span></h2>
+        <p class="section-subtitle">Industry Internships & Professional Milestones</p>
+
+        <div class="timeline">
+          <!-- Experience 1 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <h3 class="timeline-role">Backend Developer Intern</h3>
+                <span class="timeline-period">Nov 2025 – May 2026</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fa-solid fa-building"></i> Astrion Venture, Delhi
+              </div>
+              <ul class="timeline-bullets">
+                <li>Developed scalable backend applications using Node.js, Express.js, and MongoDB following enterprise clean architecture patterns.</li>
+                <li>Designed secure RESTful APIs with JWT authentication and role-based access control (RBAC).</li>
+                <li>Optimized MongoDB database schemas and query performance for high-concurrency API throughput.</li>
+                <li>Collaborated with frontend engineering teams to seamlessly integrate microservices into production builds.</li>
+                <li>Utilized Git & GitHub for clean version control, modular code design, and CI/CD maintenance.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <h3 class="timeline-role">Website Developer Intern</h3>
+                <span class="timeline-period">Jan 2023 – June 2024</span>
+              </div>
+              <div class="timeline-company">
+                <i class="fa-solid fa-globe"></i> Foxtrott Technologies, Bhopal
+              </div>
+              <ul class="timeline-bullets">
+                <li>Designed and engineered responsive client websites using HTML, CSS, JavaScript (ES6+), and modern UI principles.</li>
+                <li>Enhanced web accessibility, cross-browser compatibility, and smooth mobile UX performance.</li>
+                <li>Implemented dynamic user interface elements with native DOM manipulation and client-side form validation.</li>
+                <li>Assisted in deployment, debugging, and routine maintenance of client web applications.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <h2>Featured <span class="gold-gradient-text">Projects</span></h2>
+        <p class="section-subtitle">Autonomous Systems, Machine Learning & Web Architectures</p>
+
+        <div class="projects-filter">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="ai">AI / Data Science</button>
+          <button class="filter-btn" data-filter="iot">IoT & Hardware</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card" data-category="iot ai" onclick="openProjectModal(0)">
+            <div class="project-img-wrapper">
+              <img src="assets/agriculture.png" alt="IOTAUTONOMAS Smart Agriculture">
+              <span class="project-tag-badge">Research Project</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">IOTAUTONOMAS - AI Agriculture System</h3>
+              <p class="project-desc">
+                AI-driven smart agriculture system integrating IoT sensors, robotics, and predictive analytics under Dr. Mohit Gang. Features intelligent irrigation, automated pesticide spraying, and crop health monitoring.
+              </p>
+              <div class="project-tech-list">
+                <span class="tech-pill">ESP32</span>
+                <span class="tech-pill">Arduino</span>
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Predictive Analytics</span>
+                <span class="tech-pill">IoT Sensors</span>
+              </div>
+              <div class="project-footer">
+                <span class="view-details-link">Learn More <i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">June 2025</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card" data-category="ai" onclick="openProjectModal(1)">
+            <div class="project-img-wrapper">
+              <img src="assets/recommendation.png" alt="Amazon Product Recommendation System">
+              <span class="project-tag-badge">Self Project</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Amazon Product Recommendation Engine</h3>
+              <p class="project-desc">
+                Machine learning recommendation engine featuring Collaborative Filtering (User-User, Item-Item) and SVD Matrix Factorization with k-Nearest Neighbors (kNN). Evaluated via RMSE, Precision@K, and Recall@K.
+              </p>
+              <div class="project-tech-list">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Scikit-Learn</span>
+                <span class="tech-pill">Collaborative Filtering</span>
+                <span class="tech-pill">SVD</span>
+                <span class="tech-pill">kNN</span>
+              </div>
+              <div class="project-footer">
+                <span class="view-details-link">Learn More <i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Jan 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card" data-category="ai" onclick="openProjectModal(2)">
+            <div class="project-img-wrapper">
+              <img src="assets/nlp_genre.png" alt="Movie Genre Classification">
+              <span class="project-tag-badge">Self Project</span>
+            </div>
+            <div class="project-content">
+              <h3 class="project-title">Movie Genre NLP Classifier</h3>
+              <p class="project-desc">
+                NLP-based movie genre prediction model trained on 20K+ movie descriptions from Kaggle. Achieved 91.34% classification accuracy using Multinomial Naïve Bayes and tokenization/lemmatization pipelines.
+              </p>
+              <div class="project-tech-list">
+                <span class="tech-pill">NLP</span>
+                <span class="tech-pill">NLTK</span>
+                <span class="tech-pill">Multinomial Naïve Bayes</span>
+                <span class="tech-pill">TF-IDF</span>
+                <span class="tech-pill">Python</span>
+              </div>
+              <div class="project-footer">
+                <span class="view-details-link">Learn More <i class="fa-solid fa-arrow-right"></i></span>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">April 2024</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Certificates Section -->
+    <section class="certificates" id="certificates">
+      <div class="container">
+        <h2>Verified <span class="gold-gradient-text">Certifications</span></h2>
+        <p class="section-subtitle">Official Credentials & Industry Recognitions</p>
+
+        <div class="certificates-grid">
+          <!-- Cert 1: IBM Data Science -->
+          <div class="certificate-card" onclick="openCertificateModal(0)">
+            <div class="cert-card-img-wrapper">
+              <img src="assets/cert_ibm_datascience.jpg" alt="IBM Data Science Course Certificate">
+              <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> IBM Partner & MeitY</span>
+            </div>
+            <div class="cert-card-body">
+              <div class="cert-card-header">
+                <span class="cert-issuer-pill"><i class="fa-solid fa-award"></i> Craftedge / IBM</span>
+                <span class="cert-date">10 July 2026</span>
+              </div>
+              <h3 class="cert-card-title">IBM Data Science Course</h3>
+              <p class="cert-card-subtitle">6 Months Professional Program — IBM SkillsBuild, MeitY (Govt. of India) & NSDC</p>
+              <div class="cert-card-footer">
+                <span class="cert-id-tag">No: CCC/DS/CESA019</span>
+                <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2: Foxtrott MERN -->
+          <div class="certificate-card" onclick="openCertificateModal(1)">
+            <div class="cert-card-img-wrapper">
+              <img src="assets/cert_foxtrott_mern.jpg" alt="Foxtrott Technologies MERN Stack Certificate">
+              <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> Verified Full Stack</span>
+            </div>
+            <div class="cert-card-body">
+              <div class="cert-card-header">
+                <span class="cert-issuer-pill"><i class="fa-solid fa-laptop-code"></i> Foxtrott Tech</span>
+                <span class="cert-date">31 Aug 2025</span>
+              </div>
+              <h3 class="cert-card-title">MERN Full Stack Development</h3>
+              <p class="cert-card-subtitle">Comprehensive Full-Stack Web Development & Backend Engineering</p>
+              <div class="cert-card-footer">
+                <span class="cert-id-tag">Foxtrott Tech</span>
+                <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 3: BECIL Multimedia -->
+          <div class="certificate-card" onclick="openCertificateModal(2)">
+            <div class="cert-card-img-wrapper">
+              <img src="assets/cert_becil_multimedia.png" alt="BECIL Multimedia & Animation Certificate">
+              <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> Govt of India</span>
+            </div>
+            <div class="cert-card-body">
+              <div class="cert-card-header">
+                <span class="cert-issuer-pill"><i class="fa-solid fa-landmark"></i> BECIL / MeitY</span>
+                <span class="cert-date">18 Mar 2025</span>
+              </div>
+              <h3 class="cert-card-title">Multimedia & Animation</h3>
+              <p class="cert-card-subtitle">Capacity Building Program — Ministry of Information & Broadcasting / MeitY</p>
+              <div class="cert-card-footer">
+                <span class="cert-id-tag">No: BP/17539/10940</span>
+                <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hackathons & Competitions Section -->
+    <section class="competitions" id="competitions">
+      <div class="container">
+        <h2>Hackathons & <span class="gold-gradient-text">Competitions</span></h2>
+        <p class="section-subtitle">National & State-Level Innovations</p>
+
+        <div class="competitions-grid">
+          <div class="comp-card">
+            <span class="comp-badge"><i class="fa-solid fa-trophy"></i> Government of India (2025)</span>
+            <h3 class="comp-title">Smart India Hackathon (SIH)</h3>
+            <div class="comp-org">Ministry of Education / GOI</div>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1rem;">
+              Architected an AI-powered intelligent system leveraging ML and predictive analytics. Engineered high-performance RESTful APIs for enterprise deployment and intelligent automation.
+            </p>
+          </div>
+
+          <div class="comp-card">
+            <span class="comp-badge"><i class="fa-solid fa-lightbulb"></i> MSME-25</span>
+            <h3 class="comp-title">MSME Innovation & Entrepreneurship Program</h3>
+            <div class="comp-org">Ministry of Micro, Small & Medium Enterprises</div>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1rem;">
+              Participated in startup development and tech innovation program. Collaborated with mentors and industry experts to explore technology-driven business models.
+            </p>
+          </div>
+
+          <div class="comp-card">
+            <span class="comp-badge"><i class="fa-solid fa-microscope"></i> MPCST-2025</span>
+            <h3 class="comp-title">MPCST Technical Seminar</h3>
+            <div class="comp-org">Madhya Pradesh Council of Science & Technology</div>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1rem;">
+              Represented technical innovation in emerging technologies, scientific computing, and autonomous engineering applications at the state seminar level.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section class="education" id="education">
+      <div class="container">
+        <h2>Education & <span class="gold-gradient-text">Academic Highlights</span></h2>
+        <p class="section-subtitle">Academic Distinction & Key Qualifications</p>
+
+        <div class="cert-edu-grid">
+          <div>
+            <div class="edu-card">
+              <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div>
+                <h3 style="font-family: var(--font-heading); font-size: 1.25rem;">Bachelor of Engineering (B.E.)</h3>
+                <p style="color: var(--accent-gold); font-weight: 600;">Computer Science & Engineering</p>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Sri Sathya Sai University of Technology & Medical Sciences (SSSUTMS)</p>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.4rem;">2023 – 2027 | <strong style="color: var(--accent-emerald);">CGPA: 9.2 / 10.0</strong></p>
+              </div>
+            </div>
+
+            <div class="edu-card">
+              <div class="edu-icon"><i class="fa-solid fa-medal"></i></div>
+              <div>
+                <h3 style="font-family: var(--font-heading); font-size: 1.25rem;">Athletics Distinction</h3>
+                <p style="color: var(--accent-gold); font-weight: 600;">Institute Athletics Team</p>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Represented SSSUTMS in Hall General Championship Athletics, fostering competitive team leadership.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 1.2rem; color: var(--text-primary);">
+              Quick Credentials Access
+            </h3>
+            <div class="certs-grid">
+              <div class="cert-item" onclick="openCertificateModal(0)" style="cursor: pointer;" title="Click to view certificate">
+                <i class="fa-solid fa-award cert-icon"></i>
+                <div>
+                  <div class="cert-title">IBM Data Science Course</div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Craftedge / IBM Partner</span>
+                </div>
+              </div>
+
+              <div class="cert-item" onclick="openCertificateModal(1)" style="cursor: pointer;" title="Click to view certificate">
+                <i class="fa-solid fa-award cert-icon"></i>
+                <div>
+                  <div class="cert-title">MERN Full Stack Course</div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Foxtrott Technologies</span>
+                </div>
+              </div>
+
+              <div class="cert-item" onclick="openCertificateModal(2)" style="cursor: pointer;" title="Click to view certificate">
+                <i class="fa-solid fa-award cert-icon"></i>
+                <div>
+                  <div class="cert-title">Multimedia & Animation</div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">BECIL / MeitY (Govt of India)</span>
+                </div>
+              </div>
+
+              <div class="cert-item">
+                <i class="fa-solid fa-award cert-icon"></i>
+                <div>
+                  <div class="cert-title">Backend Developer Internship</div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">Astrion Venture</span>
+                </div>
+              </div>
+
+              <div class="cert-item">
+                <i class="fa-solid fa-award cert-icon"></i>
+                <div>
+                  <div class="cert-title">MPCST Seminar Certificate</div>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">MPCST</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Get In <span class="gold-gradient-text">Touch</span></h2>
+        <p class="section-subtitle">Let's Discuss Projects, AI Innovation, or Opportunities</p>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--accent-gold);">
+              Contact Information
+            </h3>
+
+            <div class="contact-detail-item">
+              <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <span class="info-label">Email Address</span>
+                <div class="info-value"><a href="mailto:126126126.vaidik@gmail.com" style="color: inherit; text-decoration: none;">126126126.vaidik@gmail.com</a></div>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-icon-box"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <span class="info-label">Phone Number</span>
+                <div class="info-value"><a href="tel:+916266270796" style="color: inherit; text-decoration: none;">+91-6266270796</a></div>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <span class="info-label">Location</span>
+                <div class="info-value">India (Available for Remote / On-Site)</div>
+              </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+              <span class="info-label">Connect Socially</span>
+              <div class="profile-socials" style="margin-top: 0.8rem;">
+                <a href="https://github.com" target="_blank" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <h3 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 1.5rem;">Send a Message</h3>
+            
+            <div class="form-group">
+              <label for="form-name">Your Name</label>
+              <input type="text" id="form-name" class="form-control" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-email">Your Email</label>
+              <input type="email" id="form-email" class="form-control" placeholder="john@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-message">Your Message</label>
+              <textarea id="form-message" class="form-control" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Details Modal -->
+  <div class="modal-overlay" id="project-modal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('project-modal')">&times;</button>
+      <div id="modal-project-content">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Details Modal -->
+  <div class="modal-overlay" id="certificate-modal">
+    <div class="modal-card" style="max-width: 950px; width: 95%;">
+      <button class="modal-close" onclick="closeModal('certificate-modal')">&times;</button>
+      <div id="modal-certificate-content">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Original Resume PDF & Interactive Document Modal -->
+  <div class="modal-overlay" id="resume-modal">
+    <div class="modal-card" style="max-width: 980px; width: 95%;">
+      <button class="modal-close" onclick="closeModal('resume-modal')">&times;</button>
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--accent-gold);">
+            <i class="fa-solid fa-file-pdf"></i> Vaidik Chandravanshi — Official Resume CV
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.88rem;">
+            Full Curriculum Vitae • B.E. CSE (CGPA 9.2) • Astrion Venture & Foxtrott Internships
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.8rem; align-items: center;">
+          <a href="assets/Vaidik_Chandravanshi_Resume_Preview.png" target="_blank" class="btn-outline" style="padding: 0.55rem 1.2rem; font-size: 0.85rem; text-decoration: none;">
+            <i class="fa-solid fa-expand"></i> View Full Image
+          </a>
+          <a href="assets/Vaidik_Chandravanshi_Resume.pdf" download="Vaidik_Chandravanshi_Resume.pdf" class="btn-primary" style="padding: 0.55rem 1.3rem; font-size: 0.85rem; text-decoration: none;">
+            <i class="fa-solid fa-download"></i> Download PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- Instant Resume High-Res Document Viewer -->
+      <div class="resume-document-viewer">
+        <img src="assets/Vaidik_Chandravanshi_Resume_Preview.png" alt="Vaidik Chandravanshi Official Resume" class="resume-document-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Vaidik Chandravanshi. All Rights Reserved.</p>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+        Designed & Engineered with Classic Elegance for AI & Software Innovations.
+      </p>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
