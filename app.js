@@ -416,17 +416,108 @@ function setupStatsCounter() {
   window.addEventListener("scroll", triggerAnimation);
 }
 
-// Contact Form Simulation
+// Contact Form Submission (Web3Forms API Integration with Fallback)
 function setupContactForm() {
   const form = document.getElementById("contact-form");
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("form-name").value;
-      alert(`Thank you, ${name}! Your message has been sent successfully to Vaidik Chandravanshi.`);
-      form.reset();
-    });
-  }
+  const submitBtn = document.getElementById("form-submit-btn");
+  const statusDiv = document.getElementById("form-status");
+
+  // Web3Forms Access Key (Get your free access key at https://web3forms.com)
+  // Enter key here once obtained from web3forms.com
+  const WEB3FORMS_ACCESS_KEY = "82c15afd-374a-431f-898b-e3a1185e8842"; 
+
+  if (!form) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("form-name").value.trim();
+    const email = document.getElementById("form-email").value.trim();
+    const message = document.getElementById("form-message").value.trim();
+
+    if (!name || !email || !message) return;
+
+    // Show loading UI state
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...`;
+    }
+
+    if (statusDiv) {
+      statusDiv.style.display = "block";
+      statusDiv.style.background = "rgba(212, 175, 55, 0.1)";
+      statusDiv.style.color = "var(--accent-gold)";
+      statusDiv.style.border = "1px solid rgba(212, 175, 55, 0.3)";
+      statusDiv.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Transmitting message...`;
+    }
+
+    // Check if key is configured
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
+      // Direct mailto fallback if API key is not yet set
+      setTimeout(() => {
+        const mailtoUrl = `mailto:126126126.vaidik@gmail.com?subject=${encodeURIComponent("Portfolio Message from " + name)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+        window.location.href = mailtoUrl;
+
+        if (statusDiv) {
+          statusDiv.style.background = "rgba(46, 204, 113, 0.15)";
+          statusDiv.style.color = "#2ecc71";
+          statusDiv.style.border = "1px solid rgba(46, 204, 113, 0.3)";
+          statusDiv.innerHTML = `<i class="fa-solid fa-envelope-open-text"></i> Opening mail client to send email to <strong>126126126.vaidik@gmail.com</strong>...<br><span style="font-size:0.8rem; opacity:0.8;">(To enable direct background sending without opening mail client, add a free key from web3forms.com to app.js)</span>`;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Send Message`;
+        }
+        form.reset();
+      }, 600);
+      return;
+    }
+
+    // Web3Forms API payload
+    const formData = new FormData(form);
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.append("subject", `New Portfolio Contact Message from ${name}`);
+    formData.append("from_name", "Portfolio Contact Form");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        if (statusDiv) {
+          statusDiv.style.background = "rgba(46, 204, 113, 0.15)";
+          statusDiv.style.color = "#2ecc71";
+          statusDiv.style.border = "1px solid rgba(46, 204, 113, 0.3)";
+          statusDiv.innerHTML = `<i class="fa-solid fa-circle-check"></i> Thank you, ${name}! Your message has been delivered to Vaidik's inbox.`;
+        }
+        form.reset();
+      } else {
+        throw new Error(data.message || "Failed to submit message.");
+      }
+    } catch (err) {
+      console.error("Form submission error:", err);
+      // Fallback to mailto on API failure
+      const mailtoUrl = `mailto:126126126.vaidik@gmail.com?subject=${encodeURIComponent("Portfolio Message from " + name)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+      window.location.href = mailtoUrl;
+
+      if (statusDiv) {
+        statusDiv.style.background = "rgba(231, 76, 60, 0.15)";
+        statusDiv.style.color = "#e74c3c";
+        statusDiv.style.border = "1px solid rgba(231, 76, 60, 0.3)";
+        statusDiv.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Network delivery error. Opening your email app to send directly...`;
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Send Message`;
+      }
+    }
+  });
 }
 
 // Intersection Observer for Smooth Scroll Reveal Animations
