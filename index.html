@@ -44,6 +44,11 @@
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#certificates" class="nav-link">Credentials</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="nav-mobile-resume-item">
+            <button type="button" class="btn-primary" id="mobile-resume-btn">
+              <i class="fa-solid fa-file-pdf"></i> Resume
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -62,7 +67,7 @@
         <button class="btn-primary" id="open-resume-btn">
           <i class="fa-solid fa-file-pdf"></i> Resume
         </button>
-        <button class="hamburger" id="hamburger-btn" aria-label="Open Menu">
+        <button class="hamburger" id="hamburger-btn" aria-label="Open Menu" aria-expanded="false" aria-controls="nav-menu">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
@@ -234,7 +239,7 @@
                 <span class="info-label">CGPA</span>
                 <span class="info-value gold-gradient-text">9.2 / 10.0</span>
               </div>
-              <div class="info-item">
+              <div class="info-item info-item--full">
                 <span class="info-label">Email</span>
                 <span class="info-value">
                   <button type="button" class="inline-text-copy copy-email-btn" data-email="126126126.vaidik@gmail.com" title="Click to copy email">
@@ -810,8 +815,8 @@
 
   <!-- Certificate Details Modal -->
   <div class="modal-overlay" id="certificate-modal">
-    <div class="modal-card" style="max-width: 950px; width: 95%;">
-      <button class="modal-close" onclick="closeModal('certificate-modal')">&times;</button>
+    <div class="modal-card" style="max-width: 950px;">
+      <button class="modal-close" aria-label="Close certificate modal" onclick="closeModal('certificate-modal')">&times;</button>
       <div id="modal-certificate-content">
         <!-- Injected via JavaScript -->
       </div>
@@ -820,19 +825,19 @@
 
   <!-- Original Resume PDF & Interactive Document Modal -->
   <div class="modal-overlay" id="resume-modal">
-    <div class="modal-card" style="max-width: 980px; width: 95%;">
-      <button class="modal-close" onclick="closeModal('resume-modal')">&times;</button>
+    <div class="modal-card" style="max-width: 980px;">
+      <button class="modal-close" aria-label="Close resume modal" onclick="closeModal('resume-modal')">&times;</button>
       
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 1rem;">
+      <div class="resume-modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 1rem;">
         <div>
-          <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--accent-gold);">
+          <h3 style="font-family: var(--font-heading); font-size: clamp(1.15rem, 2.5vw, 1.5rem); color: var(--accent-gold);">
             <i class="fa-solid fa-file-pdf"></i> Vaidik Chandravanshi — Official Resume CV
           </h3>
           <p style="color: var(--text-secondary); font-size: 0.88rem;">
             Full Curriculum Vitae • B.E. CSE (CGPA 9.2) • Astrion Venture & Foxtrott Internships
           </p>
         </div>
-        <div style="display: flex; gap: 0.8rem; align-items: center;">
+        <div class="resume-modal-actions" style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
           <a href="assets/Vaidik_Chandravanshi_Resume_Preview.png" target="_blank" class="btn-outline" style="padding: 0.55rem 1.2rem; font-size: 0.85rem; text-decoration: none;">
             <i class="fa-solid fa-expand"></i> View Full Image
           </a>

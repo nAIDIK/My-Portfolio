@@ -372,8 +372,8 @@ function openProjectModal(index) {
     <h2 style="text-align: left; font-size: 1.8rem; margin-bottom: 0.4rem;" class="gold-gradient-text">${project.title}</h2>
     <p style="color: var(--accent-gold); font-weight: 600; margin-bottom: 1.5rem;">${project.subtitle}</p>
     
-    <div style="width: 100%; height: 280px; border-radius: 14px; overflow: hidden; margin-bottom: 1.5rem; border: 1px solid var(--glass-border);">
-      <img src="${project.image}" alt="${project.title}" style="width: 100%; height: 100%; object-fit: cover;">
+    <div class="project-modal-img-wrapper">
+      <img src="${project.image}" alt="${project.title}">
     </div>
 
     <h4 style="color: var(--text-primary); margin-bottom: 0.5rem; font-family: var(--font-heading);">Overview</h4>
@@ -401,6 +401,7 @@ function openProjectModal(index) {
   `;
 
   modal.classList.add("active");
+  syncModalBodyState();
 }
 
 // Open Certificate Modal
@@ -464,25 +465,48 @@ function openCertificateModal(index) {
   `;
 
   modal.classList.add("active");
+  syncModalBodyState();
+}
+
+// Sync body scroll lock with active modals
+function syncModalBodyState() {
+  const hasActiveModal = Boolean(document.querySelector(".modal-overlay.active"));
+  document.body.classList.toggle("modal-open", hasActiveModal);
 }
 
 // Close Modal Helper
 function closeModal(modalId) {
   const modal = document.getElementById(modalId);
   if (modal) modal.classList.remove("active");
+  syncModalBodyState();
 }
 
-// Setup Resume Modal Triggers for both nav button and hero button
+// Setup Resume Modal Triggers for nav, mobile menu, and hero buttons
 function setupResumeModal() {
   const openBtn = document.getElementById("open-resume-btn");
+  const mobileBtn = document.getElementById("mobile-resume-btn");
   const heroBtn = document.getElementById("hero-resume-btn");
   const modal = document.getElementById("resume-modal");
 
   const triggerModal = () => {
-    if (modal) modal.classList.add("active");
+    const menu = document.getElementById("nav-menu");
+    const hamburgerBtn = document.getElementById("hamburger-btn");
+    if (menu && menu.classList.contains("active")) {
+      menu.classList.remove("active");
+      document.body.classList.remove("menu-open");
+      if (hamburgerBtn) {
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+        hamburgerBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      }
+    }
+    if (modal) {
+      modal.classList.add("active");
+      syncModalBodyState();
+    }
   };
 
   if (openBtn) openBtn.addEventListener("click", triggerModal);
+  if (mobileBtn) mobileBtn.addEventListener("click", triggerModal);
   if (heroBtn) heroBtn.addEventListener("click", triggerModal);
 }
 
@@ -516,17 +540,35 @@ function updateThemeIcon(theme) {
 function setupMobileMenu() {
   const btn = document.getElementById("hamburger-btn");
   const menu = document.getElementById("nav-menu");
-  if (btn && menu) {
-    btn.addEventListener("click", () => {
-      menu.classList.toggle("active");
-    });
+  if (!btn || !menu) return;
 
-    document.querySelectorAll(".nav-link").forEach(link => {
-      link.addEventListener("click", () => {
-        menu.classList.remove("active");
-      });
-    });
-  }
+  const setMenuState = (isOpen) => {
+    menu.classList.toggle("active", isOpen);
+    document.body.classList.toggle("menu-open", isOpen);
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.setAttribute("aria-label", isOpen ? "Close Menu" : "Open Menu");
+    btn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  };
+
+  btn.addEventListener("click", () => {
+    setMenuState(!menu.classList.contains("active"));
+  });
+
+  document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", () => setMenuState(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("active")) {
+      setMenuState(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 992 && menu.classList.contains("active")) {
+      setMenuState(false);
+    }
+  });
 }
 
 // Navbar Scroll Effect
@@ -713,6 +755,7 @@ function setupModalAccessibility() {
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) {
         overlay.classList.remove("active");
+        syncModalBodyState();
       }
     });
   });
@@ -722,6 +765,7 @@ function setupModalAccessibility() {
       document.querySelectorAll(".modal-overlay.active").forEach(modal => {
         modal.classList.remove("active");
       });
+      syncModalBodyState();
       return;
     }
 
@@ -835,6 +879,7 @@ function setupHeroCardTilt() {
   const card = document.getElementById("hero-profile-card");
   if (!card) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   card.addEventListener("mousemove", (e) => {
     const rect = card.getBoundingClientRect();
@@ -1096,7 +1141,7 @@ function setupCommandPalette() {
     { label: "Jump to Hackathons & Competitions", tag: "Section", icon: "fa-trophy", run: () => document.getElementById("competitions")?.scrollIntoView({ behavior: "smooth" }) },
     { label: "Jump to Education & Engineering Pillars", tag: "Section", icon: "fa-graduation-cap", run: () => document.getElementById("education")?.scrollIntoView({ behavior: "smooth" }) },
     { label: "Jump to Contact", tag: "Section", icon: "fa-envelope", run: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
-    { label: "Open Official Resume CV", tag: "Action", icon: "fa-file-pdf", run: () => document.getElementById("resume-modal")?.classList.add("active") },
+    { label: "Open Official Resume CV", tag: "Action", icon: "fa-file-pdf", run: () => { document.getElementById("resume-modal")?.classList.add("active"); syncModalBodyState(); } },
     { label: "Copy Email (126126126.vaidik@gmail.com)", tag: "Action", icon: "fa-copy", run: () => document.querySelector(".copy-email-btn")?.click() },
     { label: "Toggle Dark / Light Theme", tag: "Setting", icon: "fa-circle-half-stroke", run: () => document.getElementById("theme-toggle")?.click() },
     { label: "Toggle Neural Mesh Background", tag: "Setting", icon: "fa-diagram-project", run: () => document.getElementById("fx-toggle")?.click() },
@@ -1151,11 +1196,13 @@ function setupCommandPalette() {
     const item = currentMatches[idx];
     if (!item) return;
     modal.classList.remove("active");
+    syncModalBodyState();
     item.run();
   };
 
   const openPalette = () => {
     modal.classList.add("active");
+    syncModalBodyState();
     input.value = "";
     renderList("");
     setTimeout(() => input.focus(), 40);
@@ -1168,6 +1215,7 @@ function setupCommandPalette() {
       e.preventDefault();
       if (modal.classList.contains("active")) {
         modal.classList.remove("active");
+        syncModalBodyState();
       } else {
         openPalette();
       }
