@@ -14,10 +14,18 @@
 </head>
 <body>
 
-  <!-- Animated Background Ornaments -->
+  <!-- Scroll Progress HUD -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Animated Background Ornaments & Neural Mesh Canvas -->
   <div class="bg-ornament">
+    <div class="bg-noise" aria-hidden="true"></div>
+    <div class="aurora-ribbon aurora-1"></div>
+    <div class="aurora-ribbon aurora-2"></div>
     <div class="bg-glow-1"></div>
     <div class="bg-glow-2"></div>
+    <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
   </div>
 
   <!-- Header / Navigation -->
@@ -34,19 +42,25 @@
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#certificates" class="nav-link">Certificates</a></li>
-          <li><a href="#competitions" class="nav-link">Hackathons</a></li>
-          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#certificates" class="nav-link">Credentials</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+        <button class="cmd-trigger-btn" id="open-cmd-btn" aria-label="Open Command Palette" title="Quick Actions (Ctrl+K)">
+          <i class="fa-solid fa-terminal"></i>
+          <span>Quick Jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle-btn fx-toggle-btn active" id="fx-toggle" aria-label="Toggle Neural Background" title="Toggle Neural Mesh Background">
+          <i class="fa-solid fa-diagram-project"></i>
+        </button>
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
           <i class="fa-solid fa-moon"></i>
         </button>
         <button class="btn-primary" id="open-resume-btn">
-          <i class="fa-solid fa-file-pdf"></i> Original Resume
+          <i class="fa-solid fa-file-pdf"></i> Resume
         </button>
         <button class="hamburger" id="hamburger-btn" aria-label="Open Menu">
           <i class="fa-solid fa-bars"></i>
@@ -68,6 +82,10 @@
               Crafting <span class="gold-gradient-text">Intelligent AI</span> & Scalable Backend Systems
             </h1>
             <h2 class="hero-subtitle">Vaidik Chandravanshi</h2>
+            <div class="hero-telemetry">
+              <span class="telemetry-prefix">&gt;_ SYSTEM.ROLE //</span>
+              <span class="telemetry-typed" id="typed-role">AI / ML Engineer</span><span class="telemetry-cursor">|</span>
+            </div>
             <p class="hero-description">
               Computer Science Engineer, AI/ML Researcher, and Full-Stack Developer specializing in Autonomous IoT Systems, Recommendation Engines, NLP Models, and high-performance RESTful Microservices.
             </p>
@@ -95,41 +113,58 @@
                 <span class="stat-label">Industry Internships</span>
               </div>
               <div class="stat-item">
-                <span class="stat-number" data-target="5">5+</span>
+                <span class="stat-number" data-target="8">8+</span>
                 <span class="stat-label">Certifications</span>
               </div>
             </div>
           </div>
 
           <div class="hero-visual">
-            <div class="profile-frame">
+            <div class="cyber-orbit-glow" aria-hidden="true"></div>
+            <div class="hero-orbital-ring ring-1" aria-hidden="true"></div>
+            <div class="hero-orbital-ring ring-2" aria-hidden="true"></div>
+            <div class="profile-frame" id="hero-profile-card">
+              <span class="hud-corner tl"></span>
+              <span class="hud-corner tr"></span>
+              <span class="hud-corner bl"></span>
+              <span class="hud-corner br"></span>
               <div class="profile-inner">
+                <div class="profile-glare" aria-hidden="true"></div>
+                <div class="profile-holo-scan" aria-hidden="true"></div>
                 <div class="profile-photo-wrapper">
                   <img src="assets/profile_vaidik.jpg" alt="Vaidik Chandravanshi" class="profile-user-img">
                   <div class="photo-glow-ring"></div>
                 </div>
                 <h3 class="profile-card-name">Vaidik Chandravanshi</h3>
                 <p class="profile-card-role">AI Engineer & Full-Stack Dev</p>
+                <div class="profile-status-pill">
+                  <span class="status-led"></span> Available for 2027 Opportunities
+                </div>
+
+                <div class="hero-capability-dock">
+                  <div class="cap-chip">
+                    <i class="fa-solid fa-brain" style="color: var(--accent-gold);"></i>
+                    <span>AI / NLP</span>
+                    <small>91.34% Acc</small>
+                  </div>
+                  <div class="cap-chip">
+                    <i class="fa-solid fa-server" style="color: var(--accent-emerald);"></i>
+                    <span>MERN API</span>
+                    <small>JWT • RBAC</small>
+                  </div>
+                  <div class="cap-chip">
+                    <i class="fa-solid fa-microchip" style="color: var(--accent-purple);"></i>
+                    <span>IoT / Edge</span>
+                    <small>ESP32</small>
+                  </div>
+                </div>
+
                 <div class="profile-socials">
                   <a href="https://github.com" target="_blank" class="social-icon" title="GitHub"><i class="fa-brands fa-github"></i></a>
                   <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                  <a href="mailto:126126126.vaidik@gmail.com" class="social-icon" title="Email"><i class="fa-solid fa-envelope"></i></a>
-                  <a href="tel:+916266270796" class="social-icon" title="Phone"><i class="fa-solid fa-phone"></i></a>
+                  <button type="button" class="social-icon copy-email-btn" data-email="126126126.vaidik@gmail.com" title="Copy Email Address"><i class="fa-solid fa-envelope"></i></button>
+                  <a href="tel:+916266270796" class="social-icon" title="Call +91-6266270796"><i class="fa-solid fa-phone"></i></a>
                 </div>
-              </div>
-
-              <!-- Floating Badges -->
-              <div class="floating-badge badge-top-left">
-                <i class="fa-solid fa-brain" style="color: var(--accent-gold);"></i>
-                <span>AI / ML & NLP</span>
-              </div>
-              <div class="floating-badge badge-bottom-right">
-                <i class="fa-solid fa-server" style="color: var(--accent-emerald);"></i>
-                <span>Node.js / Express / Mongo</span>
-              </div>
-              <div class="floating-badge badge-top-right">
-                <i class="fa-solid fa-graduation-cap" style="color: var(--accent-cyan);"></i>
-                <span>CGPA 9.2</span>
               </div>
             </div>
           </div>
@@ -148,9 +183,16 @@
           <div class="marquee-item"><i class="fa-brands fa-docker"></i> Docker</div>
           <div class="marquee-item"><i class="fa-brands fa-aws"></i> AWS Cloud</div>
           <div class="marquee-item"><i class="fa-solid fa-microchip"></i> ESP32 IoT</div>
-          <div class="marquee-item"><i class="fa-brands fa-python"></i> Python</div>
-          <div class="marquee-item"><i class="fa-brands fa-js"></i> JavaScript (ES6+)</div>
-          <div class="marquee-item"><i class="fa-brands fa-node"></i> Node.js & Express</div>
+          <!-- Seamless Loop Duplicate -->
+          <div class="marquee-item" aria-hidden="true"><i class="fa-brands fa-python"></i> Python</div>
+          <div class="marquee-item" aria-hidden="true"><i class="fa-brands fa-js"></i> JavaScript (ES6+)</div>
+          <div class="marquee-item" aria-hidden="true"><i class="fa-brands fa-node"></i> Node.js & Express</div>
+          <div class="marquee-item" aria-hidden="true"><i class="fa-solid fa-database"></i> MongoDB</div>
+          <div class="marquee-item" aria-hidden="true"><i class="fa-brands fa-react"></i> React.js</div>
+          <div class="marquee-item" aria-hidden="true"><i class="fa-solid fa-robot"></i> TensorFlow & NLP</div>
+          <div class="marquee-item" aria-hidden="true"><i class="fa-brands fa-docker"></i> Docker</div>
+          <div class="marquee-item" aria-hidden="true"><i class="fa-brands fa-aws"></i> AWS Cloud</div>
+          <div class="marquee-item" aria-hidden="true"><i class="fa-solid fa-microchip"></i> ESP32 IoT</div>
         </div>
       </div>
     </section>
@@ -158,6 +200,7 @@
     <!-- About Section -->
     <section class="about" id="about">
       <div class="container">
+        <div class="section-eyebrow">01 // PROFILE</div>
         <h2>About <span class="gold-gradient-text">Me</span></h2>
         <p class="section-subtitle">Innovator • Developer • Problem Solver</p>
 
@@ -193,7 +236,11 @@
               </div>
               <div class="info-item">
                 <span class="info-label">Email</span>
-                <span class="info-value">126126126.vaidik@gmail.com</span>
+                <span class="info-value">
+                  <button type="button" class="inline-text-copy copy-email-btn" data-email="126126126.vaidik@gmail.com" title="Click to copy email">
+                    126126126.vaidik@gmail.com <i class="fa-regular fa-copy"></i>
+                  </button>
+                </span>
               </div>
               <div class="info-item">
                 <span class="info-label">Phone</span>
@@ -208,6 +255,7 @@
     <!-- Skills Section -->
     <section class="skills" id="skills">
       <div class="container">
+        <div class="section-eyebrow">02 // CAPABILITIES</div>
         <h2>Technical <span class="gold-gradient-text">Skills</span></h2>
         <p class="section-subtitle">Comprehensive Technical Stack & Toolkit</p>
 
@@ -234,6 +282,7 @@
     <!-- Experience Section -->
     <section class="experience" id="experience">
       <div class="container">
+        <div class="section-eyebrow">03 // EXPERIENCE</div>
         <h2>Work <span class="gold-gradient-text">Experience</span></h2>
         <p class="section-subtitle">Industry Internships & Professional Milestones</p>
 
@@ -256,6 +305,13 @@
                 <li>Collaborated with frontend engineering teams to seamlessly integrate microservices into production builds.</li>
                 <li>Utilized Git & GitHub for clean version control, modular code design, and CI/CD maintenance.</li>
               </ul>
+              <div class="project-tech-list" style="margin-top: 1.2rem; margin-bottom: 0;">
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">Express.js</span>
+                <span class="tech-pill">MongoDB</span>
+                <span class="tech-pill">JWT &amp; RBAC</span>
+                <span class="tech-pill">REST Microservices</span>
+              </div>
             </div>
           </div>
 
@@ -276,6 +332,12 @@
                 <li>Implemented dynamic user interface elements with native DOM manipulation and client-side form validation.</li>
                 <li>Assisted in deployment, debugging, and routine maintenance of client web applications.</li>
               </ul>
+              <div class="project-tech-list" style="margin-top: 1.2rem; margin-bottom: 0;">
+                <span class="tech-pill">HTML5 &amp; CSS3</span>
+                <span class="tech-pill">JavaScript (ES6+)</span>
+                <span class="tech-pill">Responsive UI</span>
+                <span class="tech-pill">DOM &amp; Accessibility</span>
+              </div>
             </div>
           </div>
         </div>
@@ -285,6 +347,7 @@
     <!-- Projects Section -->
     <section class="projects" id="projects">
       <div class="container">
+        <div class="section-eyebrow">04 // ARCHITECTURE</div>
         <h2>Featured <span class="gold-gradient-text">Projects</span></h2>
         <p class="section-subtitle">Autonomous Systems, Machine Learning & Web Architectures</p>
 
@@ -296,10 +359,12 @@
 
         <div class="projects-grid" id="projects-grid">
           <!-- Project 1 -->
-          <div class="project-card" data-category="iot ai" onclick="openProjectModal(0)">
+          <div class="project-card" data-category="iot ai" tabindex="0" onclick="openProjectModal(0)">
             <div class="project-img-wrapper">
               <img src="assets/agriculture.png" alt="IOTAUTONOMAS Smart Agriculture">
               <span class="project-tag-badge">Research Project</span>
+              <span class="project-metric-pill"><i class="fa-solid fa-bolt"></i> 30%+ Water Saved</span>
+              <span class="project-hover-cta">Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </div>
             <div class="project-content">
               <h3 class="project-title">IOTAUTONOMAS - AI Agriculture System</h3>
@@ -321,10 +386,12 @@
           </div>
 
           <!-- Project 2 -->
-          <div class="project-card" data-category="ai" onclick="openProjectModal(1)">
+          <div class="project-card" data-category="ai" tabindex="0" onclick="openProjectModal(1)">
             <div class="project-img-wrapper">
               <img src="assets/recommendation.png" alt="Amazon Product Recommendation System">
               <span class="project-tag-badge">Self Project</span>
+              <span class="project-metric-pill"><i class="fa-solid fa-diagram-project"></i> SVD + kNN Hybrid</span>
+              <span class="project-hover-cta">Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </div>
             <div class="project-content">
               <h3 class="project-title">Amazon Product Recommendation Engine</h3>
@@ -346,10 +413,12 @@
           </div>
 
           <!-- Project 3 -->
-          <div class="project-card" data-category="ai" onclick="openProjectModal(2)">
+          <div class="project-card" data-category="ai" tabindex="0" onclick="openProjectModal(2)">
             <div class="project-img-wrapper">
               <img src="assets/nlp_genre.png" alt="Movie Genre Classification">
               <span class="project-tag-badge">Self Project</span>
+              <span class="project-metric-pill"><i class="fa-solid fa-bullseye"></i> 91.34% Accuracy</span>
+              <span class="project-hover-cta">Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </div>
             <div class="project-content">
               <h3 class="project-title">Movie Genre NLP Classifier</h3>
@@ -376,12 +445,120 @@
     <!-- Verified Certificates Section -->
     <section class="certificates" id="certificates">
       <div class="container">
+        <div class="section-eyebrow">05 // CREDENTIALS</div>
         <h2>Verified <span class="gold-gradient-text">Certifications</span></h2>
-        <p class="section-subtitle">Official Credentials & Industry Recognitions</p>
+        <p class="section-subtitle">Official Credentials, Industry Job Simulations & Technical Accreditations</p>
+
+        <div class="projects-filter cert-filter-bar">
+          <button class="cert-filter-btn active" data-cert-filter="all">All Credentials (8)</button>
+          <button class="cert-filter-btn" data-cert-filter="analytics">Data &amp; GenAI (4)</button>
+          <button class="cert-filter-btn" data-cert-filter="security">Cybersecurity (2)</button>
+          <button class="cert-filter-btn" data-cert-filter="dev">Full-Stack &amp; Media (2)</button>
+        </div>
 
         <div class="certificates-grid">
-          <!-- Cert 1: IBM Data Science -->
-          <div class="certificate-card" onclick="openCertificateModal(0)">
+          <!-- Cert 0: Google Analytics Certification -->
+          <div class="certificate-card" data-cert-cat="analytics" tabindex="0" onclick="openCertificateModal(0)">
+            <div class="cert-card-img-wrapper">
+              <img src="assets/cert_google_analytics.png" alt="Google Analytics Certification (2026)">
+              <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> Google Certified</span>
+            </div>
+            <div class="cert-card-body">
+              <div class="cert-card-header">
+                <span class="cert-issuer-pill"><i class="fa-brands fa-google"></i> Google</span>
+                <span class="cert-date">11 Dec 2026</span>
+              </div>
+              <h3 class="cert-card-title">Google Analytics Certification</h3>
+              <p class="cert-card-subtitle">Official Google Analytics (2026) Qualification — Data Measurement, Attribution & Reporting</p>
+              <div class="cert-card-footer">
+                <span class="cert-id-tag">ID: 203628025</span>
+                <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 1: Deloitte Data Analytics -->
+          <div class="certificate-card" data-cert-cat="analytics" tabindex="0" onclick="openCertificateModal(1)">
+            <div class="cert-card-img-wrapper">
+              <img src="assets/cert_deloitte_analytics.png" alt="Deloitte Data Analytics Job Simulation Certificate">
+              <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> Deloitte × Forage</span>
+            </div>
+            <div class="cert-card-body">
+              <div class="cert-card-header">
+                <span class="cert-issuer-pill"><i class="fa-solid fa-chart-line"></i> Deloitte</span>
+                <span class="cert-date">12 Dec 2026</span>
+              </div>
+              <h3 class="cert-card-title">Data Analytics Job Simulation</h3>
+              <p class="cert-card-subtitle">Practical industry tasks in Data Analysis & Forensic Technology issued via Forage</p>
+              <div class="cert-card-footer">
+                <span class="cert-id-tag">Code: 6b1d6800...10b9</span>
+                <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2: TATA GenAI Powered Data Analytics -->
+          <div class="certificate-card" data-cert-cat="analytics" tabindex="0" onclick="openCertificateModal(2)">
+            <div class="cert-card-img-wrapper">
+              <img src="assets/cert_tata_genai_analytics.png" alt="TATA GenAI Powered Data Analytics Job Simulation">
+              <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> TATA × Forage</span>
+            </div>
+            <div class="cert-card-body">
+              <div class="cert-card-header">
+                <span class="cert-issuer-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> TATA</span>
+                <span class="cert-date">10 Dec 2026</span>
+              </div>
+              <h3 class="cert-card-title">GenAI Powered Data Analytics</h3>
+              <p class="cert-card-subtitle">EDA & Risk Profiling, Predicting Delinquency with AI, Data Storytelling & AI Collections Strategy</p>
+              <div class="cert-card-footer">
+                <span class="cert-id-tag">Code: 6b1acd2b...2560</span>
+                <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 3: PwC Cyber Security Consulting -->
+          <div class="certificate-card" data-cert-cat="security" tabindex="0" onclick="openCertificateModal(3)">
+            <div class="cert-card-img-wrapper">
+              <img src="assets/cert_pwc_cybersecurity.png" alt="PwC Cyber Security Consulting Simulation Certificate">
+              <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> PwC × Forage</span>
+            </div>
+            <div class="cert-card-body">
+              <div class="cert-card-header">
+                <span class="cert-issuer-pill"><i class="fa-solid fa-shield-halved"></i> PwC</span>
+                <span class="cert-date">12 Dec 2026</span>
+              </div>
+              <h3 class="cert-card-title">Cyber Security Consulting Simulation</h3>
+              <p class="cert-card-subtitle">Risk Assessment, SDLC Walkthrough, IT General Controls (ITGC) & Controls Testing Presentation</p>
+              <div class="cert-card-footer">
+                <span class="cert-id-tag">Code: 6b1d7d9b...ae1a</span>
+                <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 4: TATA Cybersecurity Analyst -->
+          <div class="certificate-card" data-cert-cat="security" tabindex="0" onclick="openCertificateModal(4)">
+            <div class="cert-card-img-wrapper">
+              <img src="assets/cert_tata_cybersecurity.png" alt="TATA Cybersecurity Analyst Job Simulation Certificate">
+              <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> TATA × Forage</span>
+            </div>
+            <div class="cert-card-body">
+              <div class="cert-card-header">
+                <span class="cert-issuer-pill"><i class="fa-solid fa-user-shield"></i> TATA</span>
+                <span class="cert-date">12 Dec 2026</span>
+              </div>
+              <h3 class="cert-card-title">Cybersecurity Analyst Simulation</h3>
+              <p class="cert-card-subtitle">IAM Fundamentals, IAM Strategy Assessment, Custom IAM Solutions & Platform Integration</p>
+              <div class="cert-card-footer">
+                <span class="cert-id-tag">Code: 6b1d6af3...a573</span>
+                <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 5: IBM Data Science -->
+          <div class="certificate-card" data-cert-cat="analytics" tabindex="0" onclick="openCertificateModal(5)">
             <div class="cert-card-img-wrapper">
               <img src="assets/cert_ibm_datascience.jpg" alt="IBM Data Science Course Certificate">
               <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> IBM Partner & MeitY</span>
@@ -400,8 +577,8 @@
             </div>
           </div>
 
-          <!-- Cert 2: Foxtrott MERN -->
-          <div class="certificate-card" onclick="openCertificateModal(1)">
+          <!-- Cert 6: Foxtrott MERN -->
+          <div class="certificate-card" data-cert-cat="dev" tabindex="0" onclick="openCertificateModal(6)">
             <div class="cert-card-img-wrapper">
               <img src="assets/cert_foxtrott_mern.jpg" alt="Foxtrott Technologies MERN Stack Certificate">
               <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> Verified Full Stack</span>
@@ -412,7 +589,7 @@
                 <span class="cert-date">31 Aug 2025</span>
               </div>
               <h3 class="cert-card-title">MERN Full Stack Development</h3>
-              <p class="cert-card-subtitle">Comprehensive Full-Stack Web Development & Backend Engineering</p>
+              <p class="cert-card-subtitle">Comprehensive Full-Stack Web Development & Backend Engineering (Digital India & MSME)</p>
               <div class="cert-card-footer">
                 <span class="cert-id-tag">Foxtrott Tech</span>
                 <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
@@ -420,21 +597,21 @@
             </div>
           </div>
 
-          <!-- Cert 3: BECIL Multimedia -->
-          <div class="certificate-card" onclick="openCertificateModal(2)">
+          <!-- Cert 7: BELL / MeitY Multimedia -->
+          <div class="certificate-card" data-cert-cat="dev" tabindex="0" onclick="openCertificateModal(7)">
             <div class="cert-card-img-wrapper">
-              <img src="assets/cert_becil_multimedia.png" alt="BECIL Multimedia & Animation Certificate">
+              <img src="assets/cert_becil_multimedia.jpg" alt="BELL MeitY Multimedia & Animation Certificate">
               <span class="cert-badge-floating"><i class="fa-solid fa-circle-check"></i> Govt of India</span>
             </div>
             <div class="cert-card-body">
               <div class="cert-card-header">
-                <span class="cert-issuer-pill"><i class="fa-solid fa-landmark"></i> BECIL / MeitY</span>
-                <span class="cert-date">18 Mar 2025</span>
+                <span class="cert-issuer-pill"><i class="fa-solid fa-landmark"></i> BELL / MeitY</span>
+                <span class="cert-date">19 Mar 2025</span>
               </div>
               <h3 class="cert-card-title">Multimedia & Animation</h3>
-              <p class="cert-card-subtitle">Capacity Building Program — Ministry of Information & Broadcasting / MeitY</p>
+              <p class="cert-card-subtitle">Capacity Building Program in Next Generation Multimedia & Electronics and IT (MeitY)</p>
               <div class="cert-card-footer">
-                <span class="cert-id-tag">No: BP/17539/10940</span>
+                <span class="cert-id-tag">No: BELL/25/01/084</span>
                 <span class="view-cert-btn">View Certificate <i class="fa-solid fa-expand"></i></span>
               </div>
             </div>
@@ -446,6 +623,7 @@
     <!-- Hackathons & Competitions Section -->
     <section class="competitions" id="competitions">
       <div class="container">
+        <div class="section-eyebrow">06 // RECOGNITION</div>
         <h2>Hackathons & <span class="gold-gradient-text">Competitions</span></h2>
         <p class="section-subtitle">National & State-Level Innovations</p>
 
@@ -483,6 +661,7 @@
     <!-- Education & Certifications Section -->
     <section class="education" id="education">
       <div class="container">
+        <div class="section-eyebrow">07 // FOUNDATION</div>
         <h2>Education & <span class="gold-gradient-text">Academic Highlights</span></h2>
         <p class="section-subtitle">Academic Distinction & Key Qualifications</p>
 
@@ -510,47 +689,28 @@
 
           <div>
             <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 1.2rem; color: var(--text-primary);">
-              Quick Credentials Access
+              Core Engineering Pillars
             </h3>
-            <div class="certs-grid">
-              <div class="cert-item" onclick="openCertificateModal(0)" style="cursor: pointer;" title="Click to view certificate">
-                <i class="fa-solid fa-award cert-icon"></i>
-                <div>
-                  <div class="cert-title">IBM Data Science Course</div>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);">Craftedge / IBM Partner</span>
-                </div>
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <div class="pillar-icon"><i class="fa-solid fa-brain"></i></div>
+                <h4>AI &amp; Predictive Modeling</h4>
+                <p>NLP pipelines, SVD &amp; kNN recommendation systems, and exploratory risk modeling.</p>
               </div>
-
-              <div class="cert-item" onclick="openCertificateModal(1)" style="cursor: pointer;" title="Click to view certificate">
-                <i class="fa-solid fa-award cert-icon"></i>
-                <div>
-                  <div class="cert-title">MERN Full Stack Course</div>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);">Foxtrott Technologies</span>
-                </div>
+              <div class="pillar-card">
+                <div class="pillar-icon"><i class="fa-solid fa-server"></i></div>
+                <h4>Scalable Backend APIs</h4>
+                <p>Clean Node.js, Express, and MongoDB microservices with JWT &amp; RBAC security.</p>
               </div>
-
-              <div class="cert-item" onclick="openCertificateModal(2)" style="cursor: pointer;" title="Click to view certificate">
-                <i class="fa-solid fa-award cert-icon"></i>
-                <div>
-                  <div class="cert-title">Multimedia & Animation</div>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);">BECIL / MeitY (Govt of India)</span>
-                </div>
+              <div class="pillar-card">
+                <div class="pillar-icon"><i class="fa-solid fa-microchip"></i></div>
+                <h4>Autonomous IoT Systems</h4>
+                <p>ESP32/Arduino multi-sensor telemetry paired with computer vision automation.</p>
               </div>
-
-              <div class="cert-item">
-                <i class="fa-solid fa-award cert-icon"></i>
-                <div>
-                  <div class="cert-title">Backend Developer Internship</div>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);">Astrion Venture</span>
-                </div>
-              </div>
-
-              <div class="cert-item">
-                <i class="fa-solid fa-award cert-icon"></i>
-                <div>
-                  <div class="cert-title">MPCST Seminar Certificate</div>
-                  <span style="font-size: 0.75rem; color: var(--text-muted);">MPCST</span>
-                </div>
+              <div class="pillar-card">
+                <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4>Security &amp; Analytics</h4>
+                <p>ITGC control testing, IAM architecture, and Google Analytics attribution reporting.</p>
               </div>
             </div>
           </div>
@@ -561,6 +721,7 @@
     <!-- Contact Section -->
     <section class="contact" id="contact">
       <div class="container">
+        <div class="section-eyebrow">08 // CONNECT</div>
         <h2>Get In <span class="gold-gradient-text">Touch</span></h2>
         <p class="section-subtitle">Let's Discuss Projects, AI Innovation, or Opportunities</p>
 
@@ -572,9 +733,14 @@
 
             <div class="contact-detail-item">
               <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
-              <div>
+              <div style="flex: 1;">
                 <span class="info-label">Email Address</span>
-                <div class="info-value"><a href="mailto:126126126.vaidik@gmail.com" style="color: inherit; text-decoration: none;">126126126.vaidik@gmail.com</a></div>
+                <div class="info-value" style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                  <a href="mailto:126126126.vaidik@gmail.com" style="color: inherit; text-decoration: none;">126126126.vaidik@gmail.com</a>
+                  <button type="button" class="inline-copy-btn copy-email-btn" data-email="126126126.vaidik@gmail.com" title="Copy email">
+                    <i class="fa-regular fa-copy"></i> Copy
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -683,12 +849,32 @@
     </div>
   </div>
 
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-overlay cmd-overlay" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
+    <div class="cmd-palette-card">
+      <div class="cmd-input-row">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="cmd-search-input" placeholder="Type a command, section, project, or certificate..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-hud" id="toast-hud" role="status" aria-live="polite"></div>
+
+  <!-- Back to Top HUD Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to Top" title="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
   <!-- Footer -->
   <footer>
     <div class="container">
       <p>&copy; 2026 Vaidik Chandravanshi. All Rights Reserved.</p>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
-        Designed & Engineered with Classic Elegance for AI & Software Innovations.
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.45rem;">
+        Engineered with Precision for AI, Machine Learning &amp; Full-Stack Systems.
       </p>
     </div>
   </footer>
